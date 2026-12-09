@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Explore Maldives hotels, resort rooms, official photo galleries, videos, locations and contact details.">
+<title>Maldives Stay & Travel | Explore Hotels</title>
+<style>
+:root{--navy:#073b4c;--teal:#00a6a6;--ink:#17324d;--muted:#647987;--bg:#f3f8fa}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55}
+header{background:var(--navy);color:#fff;padding:17px 5%;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+header h2{margin:0;font-size:22px}nav{display:flex;gap:15px;flex-wrap:wrap}nav a{color:#fff;text-decoration:none;font-weight:bold}
+.hero{padding:72px 18px;text-align:center;color:white;background:linear-gradient(#00334499,#00334499),url('https://images.unsplash.com/photo-1514282401047-d79a71a590e8?w=1600') center/cover}
+.hero h1{font-size:clamp(30px,5vw,48px);margin:0 0 10px}.hero p{max-width:720px;margin:auto;font-size:18px}
+.search{background:white;padding:18px;margin:-24px auto 12px;max-width:1000px;width:92%;border-radius:14px;box-shadow:0 5px 20px #0002;display:flex;gap:9px;flex-wrap:wrap}
+input,button{padding:13px;border:1px solid #d7e0e5;border-radius:8px;font-size:15px}input{flex:1;min-width:190px}button{background:var(--teal);color:white;border:0;cursor:pointer;font-weight:bold}
+section{padding:34px 5%}h2{text-align:center;margin:0 0 20px}.intro{text-align:center;color:var(--muted);max-width:850px;margin:-8px auto 25px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:20px}
+.card{background:#fff;border-radius:13px;overflow:hidden;box-shadow:0 4px 15px #0001;display:flex;flex-direction:column}
+.card img{width:100%;height:195px;object-fit:cover;background:#dce9ed}.content{padding:17px;display:flex;flex-direction:column;flex:1}
+h3{margin:0 0 5px}.muted{color:var(--muted);margin:0 0 9px}.detail{font-size:14px;margin:4px 0;overflow-wrap:anywhere}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:14px}
+.actions a{display:inline-block;background:var(--navy);color:white;padding:9px 11px;text-decoration:none;border-radius:7px;font-size:13px;font-weight:bold}
+.actions a.green{background:#168b53}.actions a.blue{background:#426b82}
+.small{font-size:12px;color:var(--muted);margin:10px 0 0}
+.disclaimer{background:#fff7df;border-left:4px solid #e2a52b;padding:13px 15px;border-radius:8px;margin:20px auto;max-width:1000px;font-size:14px}
+.travel{background:#e8f3f5}.tile{background:#fff;border-radius:12px;padding:20px}
+footer{background:var(--navy);color:white;text-align:center;padding:25px}
+@media(max-width:600px){header{justify-content:center;text-align:center}nav{justify-content:center}.hero{padding:58px 15px}}
+</style>
+</head>
+<body>
+<header>
+<h2>Maldives Stay &amp; Travel</h2>
+<nav><a href="#home">Home</a><a href="#hotels">Hotels</a><a href="#experiences">Experiences</a><a href="#about">About</a></nav>
+</header>
+<main id="home">
+<div class="hero"><h1>Find Your Maldives Escape</h1><p>Explore resort locations, room categories, official photo galleries, videos and hotel contact details.</p></div>
+<div class="search">
+<input id="q" type="search" placeholder="Search hotel, island or atoll" aria-label="Search hotels">
+<button onclick="searchHotels()">Search</button><button onclick="showAll()">Show All</button>
+</div>
+<section id="hotels">
+<h2>Explore Maldives Hotels &amp; Resorts</h2>
+<p class="intro">Open each property to view its official website, available room information, photo gallery, video or virtual tour, map location and published contact details.</p>
+<div class="disclaimer"><strong>Important:</strong> Hotel photos, room images and videos remain the property of each hotel or their creators. This site links visitors to official galleries and tours rather than copying copyrighted media. Phone numbers are published business contacts; WhatsApp is shown only where an official WhatsApp contact has been verified.</div>
+<div class="grid" id="hotelList"></div>
+</section>
+<section class="travel" id="experiences">
+<h2>Discover the Maldives</h2>
+<div class="grid">
+<div class="tile"><h3>Local Islands</h3><p>Explore local island stays, beaches and Maldivian culture.</p></div>
+<div class="tile"><h3>Ocean Experiences</h3><p>Find snorkeling, diving, cruises and water activities through verified local operators.</p></div>
+<div class="tile"><h3>Resort Transfers</h3><p>Check speedboat, domestic flight and seaplane transfer arrangements directly with each property.</p></div>
+</div>
+</section>
+<section id="about"><h2>About Us</h2><p class="intro">Maldives Stay &amp; Travel is an independent travel information and hotel discovery website. We are not the hotels listed here. Booking and affiliate links can be added after affiliate approval.</p></section>
+</main>
+<footer><p>© 2026 Maldives Stay &amp; Travel</p><p>Hotel names, images, videos and trademarks belong to their respective owners.</p></footer>
+<script>
+const hotels = [
+{name:"SO/ Maldives",island:"Emboodhoo Lagoon, Kaafu Atoll",phone:"+960 664 9100",email:"SO.Maldives.Reservations@so-hotels.com",site:"https://so-hotels.com/en/maldives/",gallery:"https://so-hotels.com/en/maldives/",video:"https://so-hotels.com/en/maldives/",image:"https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=800",rooms:"All-pool villas; see official room categories on the hotel website."},
+{name:"Dusit Thani Maldives",island:"Mudhdhoo Island, Baa Atoll",phone:"+960 660 8888",site:"https://www.dusit.com/dusitthani-maldives/",gallery:"https://www.dusit.com/dusitthani-maldives/",video:"https://www.dusit.com/dusitthani-maldives/",image:"https://images.unsplash.com/photo-1566073771259-6a8506099945?w=800",rooms:"Beach and overwater accommodation; see official room categories."},
+{name:"Anantara Dhigu Maldives Resort",island:"Dhigufinolhu, South Malé Atoll",phone:"+960 664 4100",site:"https://www.anantara.com/en/dhigu-maldives",gallery:"https://www.anantara.com/en/dhigu-maldives",video:"https://www.anantara.com/en/dhigu-maldives",image:"https://images.unsplash.com/photo-1540541338287-41700207dee6?w=800",rooms:"Beach and overwater villas; see official room categories."},
+{name:"The Ritz-Carlton Maldives, Fari Islands",island:"Fari Islands, North Malé Atoll",phone:"+960 400 0999",email:"maldives.reservations@ritzcarlton.com",site:"https://www.ritzcarlton.com/en/hotels/maldives-fari-islands/",gallery:"https://www.ritzcarlton.com/en/hotels/maldives-fari-islands/",video:"https://www.ritzcarlton.com/en/hotels/maldives-fari-islands/",image:"https://images.unsplash.com/photo-1573843981267-be1999ff37cd?w=800",rooms:"Beach and overwater villas; see official room categories."},
+{name:"Hilton Maldives Amingiri Resort & Spa",island:"North Malé Atoll",phone:"+960 664 6364",site:"https://www.hilton.com/en/hotels/mleamhi-hilton-maldives-amingiri-resort-and-spa/",gallery:"https://www.hilton.com/en/hotels/mleamhi-hilton-maldives-amingiri-resort-and-spa/",video:"https://www.hilton.com/en/hotels/mleamhi-hilton-maldives-amingiri-resort-and-spa/",image:"https://images.unsplash.com/photo-1514282401047-d79a71a590e8?w=800",rooms:"Beach and overwater villas; see official room categories."},
+{name:"Waldorf Astoria Maldives Ithaafushi",island:"Ithaafushi Island, South Malé Atoll",phone:"+960 400 0300",site:"https://www.hilton.com/en/hotels/mleonwa-waldorf-astoria-maldives-ithaafushi/",gallery:"https://www.hilton.com/en/hotels/mleonwa-waldorf-astoria-maldives-ithaafushi/",video:"https://www.hilton.com/en/hotels/mleonwa-waldorf-astoria-maldives-ithaafushi/",image:"https://images.unsplash.com/photo-1566073771259-6a8506099945?w=800",rooms:"Private pool villas; see official room categories."},
+{name:"Bandos Maldives",island:"North Malé Atoll",phone:"+960 664 0088",site:"https://bandos.com/",gallery:"https://bandos.com/",video:"https://bandos.com/",image:"https://images.unsplash.com/photo-1540541338287-41700207dee6?w=800",rooms:"Beach villas and rooms; see official room categories."},
+{name:"Six Senses Laamu",island:"Olhuveli, Laamu Atoll",phone:"+960 680 0800",email:"reservations-maldives@sixsenses.com",site:"https://www.sixsenses.com/en/hotels-resorts/asia-the-pacific/maldives/laamu/",gallery:"https://www.sixsenses.com/en/hotels-resorts/asia-the-pacific/maldives/laamu/",video:"https://www.sixsenses.com/en/hotels-resorts/asia-the-pacific/maldives/laamu/",image:"https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=800",rooms:"Beach and overwater villas; see official room categories."},
+{name:"Siyam World Maldives",island:"Dhigurah, Noonu Atoll",phone:"+960 332 5977",site:"https://www.sunsiyam.com/siyam-world/",gallery:"https://www.sunsiyam.com/siyam-world/",video:"https://www.sunsiyam.com/siyam-world/",image:"https://images.unsplash.com/photo-1573843981267-be1999ff37cd?w=800",rooms:"Beach villas, water villas and residences; see official room categories."},
+{name:"Summer Island Maldives",island:"Ziyaaraifushi, Kaafu Atoll",phone:"+960 664 1949",email:"reservations@summerislandmaldives.com",site:"https://www.summerislandmaldives.com/",gallery:"https://www.summerislandmaldives.com/",video:"https://www.summerislandmaldives.com/",image:"https://images.unsplash.com/photo-1514282401047-d79a71a590e8?w=800",rooms:"Beach and overwater rooms; see official room categories."}
+];
+function render(items){
+ const el=document.getElementById("hotelList");
+ if(!items.length){el.innerHTML="<p>No hotels matched. Try a different name or atoll.</p>";return;}
+ el.innerHTML=items.map((h,i)=>`<article class="card">
+ <img src="${h.image}" alt="Maldives resort scenery for ${h.name}" loading="lazy">
+ <div class="content"><h3>${h.name}</h3><p class="muted">📍 ${h.island}</p>
+ <p class="detail"><strong>Rooms:</strong> ${h.rooms}</p>
+ ${h.phone?`<p class="detail">☎ <a href="tel:${h.phone.replace(/[^+0-9]/g,'')}">${h.phone}</a></p>`:""}
+ ${h.email?`<p class="detail">✉ <a href="mailto:${h.email}">${h.email}</a></p>`:""}
+ <div class="actions">
+ <a href="${h.site}" target="_blank" rel="noopener">Hotel &amp; Rooms</a>
+ <a class="green" href="${h.gallery}" target="_blank" rel="noopener">Official Photos</a>
+ <a class="blue" href="${h.video}" target="_blank" rel="noopener">Video / Tour</a>
+ <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(h.name+' Maldives')}" target="_blank" rel="noopener">Google Maps</a>
+ </div><p class="small">Official contact and media links. No unverified WhatsApp number or third-party booking link is displayed.</p>
+ </div></article>`).join("");
+}
+function searchHotels(){const q=document.getElementById("q").value.toLowerCase().trim();render(hotels.filter(h=>(h.name+" "+h.island).toLowerCase().includes(q)));}
+function showAll(){document.getElementById("q").value="";render(hotels);}
+document.getElementById("q").addEventListener("keydown",e=>{if(e.key==="Enter")searchHotels();});
+render(hotels);
+</script>
+</body>
+</html>
